@@ -1,0 +1,7 @@
+'use client';
+import {useEffect} from 'react';
+import {copy,type Lang} from '../../domain/portal';
+import Appearance from './appearance';
+export function useLanguage(lang:Lang){useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'},[lang]);}
+export function Header({lang}:{lang:Lang}){const t=copy[lang],base=lang==='ar'?'/':'/en/';return <header><div className="nav wrap"><a href={base} className="brand"><img src="/brand/mamali_symbol.svg" alt=""/><span>مَعمَلي<small>Ma’mali</small></span></a><nav aria-label={lang==='ar'?'التنقل':'Navigation'}>{t.nav.map((n,i)=><a key={n} href={`${base}#${['features','screens','privacy','faq'][i]}`}>{n}</a>)}</nav><div className="nav-actions"><Appearance lang={lang}/><a className="language" href={lang==='ar'?'/en/':'/'}>{lang==='ar'?'EN':'العربية'}</a><a className="button small" href={`${base}#screens`}>{lang==='ar'?'داخل التطبيق':'Explore app'}</a><details className="mobile-menu"><summary aria-label="Menu">☰</summary>{t.nav.map((n,i)=><a key={n} href={`${base}#${['features','screens','privacy','faq'][i]}`}>{n}</a>)}</details></div></div></header>}
+export function Footer({lang}:{lang:Lang}){const t=copy[lang],base=lang==='ar'?'/':'/en/';return <footer className="wrap"><div className="brand"><img src="/brand/mamali_symbol.svg" alt=""/>مَعمَلي</div><div><a href={`${base}privacy-policy/`}>{t.policy}</a> · <a href={`${base}terms-of-use/`}>{t.terms}</a></div><small>© 2026 Ma’mali · eMind<br/>Google Play and the Google Play logo are trademarks of Google LLC.</small></footer>}
